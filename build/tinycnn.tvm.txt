@@ -1,0 +1,36 @@
+# TinyVision model dump: TinyCNN
+# format v1
+
+input   T0 (1, 1, 28, 28)
+output  T15 (1, 10, 1, 1)
+arena   31360 bytes
+scratch 56448 bytes
+params  52138
+MACs    333056
+
+# tensors
+T0    act   (1, 1, 28, 28)       off=25088      input
+T1    const (8, 1, 3, 3)         off=0          conv1.weight
+T2    const (1, 1, 1, 8)         off=320        conv1.bias
+T3    act   (1, 8, 28, 28)       off=0          conv1.out
+T4    act   (1, 8, 14, 14)       off=25088      pool.out
+T5    const (16, 8, 3, 3)        off=384        conv2.weight
+T6    const (1, 1, 1, 16)        off=4992       conv2.bias
+T7    act   (1, 16, 14, 14)      off=0          conv2.out
+T8    act   (1, 16, 7, 7)        off=12544      pool.out
+T9    const (1, 1, 64, 784)      off=5056       fc1.weight
+T10   const (1, 1, 1, 64)        off=205760     fc1.bias
+T11   act   (1, 64, 1, 1)        off=0          fc1.out
+T12   const (1, 1, 10, 64)       off=206016     fc2.weight
+T13   const (1, 1, 1, 10)        off=208576     fc2.bias
+T14   act   (1, 10, 1, 1)        off=256        fc2.out
+T15   act   (1, 10, 1, 1)        off=0          softmax.out
+
+# nodes
+0   Conv2D           in=[0, 1, 2] out=T3 shape=(1, 8, 28, 28) k=3x3 s=1x1 p=1x1 g=1 algo=im2col+gemm+ReLU
+1   MaxPool          in=[3] out=T4 shape=(1, 8, 14, 14)
+2   Conv2D           in=[4, 5, 6] out=T7 shape=(1, 16, 14, 14) k=3x3 s=1x1 p=1x1 g=1 algo=im2col+gemm+ReLU
+3   MaxPool          in=[7] out=T8 shape=(1, 16, 7, 7)
+4   Linear           in=[8, 9, 10] out=T11 shape=(1, 64, 1, 1) 784->64+ReLU
+5   Linear           in=[11, 12, 13] out=T14 shape=(1, 10, 1, 1) 64->10
+6   Softmax          in=[14] out=T15 shape=(1, 10, 1, 1)

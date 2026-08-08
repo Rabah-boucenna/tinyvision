@@ -1,0 +1,12 @@
+INPUT 1 28 28
+CONV2D in=1 out=8 k=3 stride=1 pad=1
+RELU
+MAXPOOL k=2 stride=2
+CONV2D in=8 out=16 k=3 stride=1 pad=1
+RELU
+MAXPOOL k=2 stride=2
+FLATTEN
+LINEAR in=784 out=64
+RELU
+LINEAR in=64 out=10
+SOFTMAX
